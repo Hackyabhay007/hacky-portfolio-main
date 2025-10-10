@@ -56,9 +56,12 @@ export function ExperienceSection() {
     return (
         <section id="experience" className="section-container">
             <div className="max-w-6xl mx-auto">
-                <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
+                <h2 className="text-3xl md:text-4xl font-bold text-center mb-3">
                     Professional <span className="portfolio-accent">Experience</span>
                 </h2>
+                <p className="text-center text-sm text-muted-foreground mb-12">
+                    4+ Years of Experience
+                </p>
 
                 <div className="space-y-6">
                     {experiences.map((exp, index) => (
