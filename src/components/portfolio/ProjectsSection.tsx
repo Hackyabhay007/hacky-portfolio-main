@@ -42,7 +42,7 @@ export function ProjectsSection() {
     ];
 
     return (
-        <section id="projects" className="section-container">
+        <section id="projects" className="section-container bg-muted/30">
             <div className="max-w-6xl mx-auto">
                 <h2 className="text-3xl md:text-4xl font-bold text-center mb-3">
                     Featured <span className="portfolio-accent">Projects</span>
