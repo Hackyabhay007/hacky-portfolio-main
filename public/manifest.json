@@ -1,0 +1,21 @@
+{
+  "name": "Abhay Gupta - Full Stack Developer Portfolio",
+  "short_name": "Abhay Gupta",
+  "description": "Full Stack Developer with 4+ years of experience in React, Node.js, TypeScript, and modern cloud technologies",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ],
+  "categories": ["portfolio", "developer", "technology"],
+  "lang": "en-US",
+  "dir": "ltr"
+}
+
