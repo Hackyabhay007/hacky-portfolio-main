@@ -17,8 +17,21 @@ export function ContactSection() {
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        // Placeholder for form submission
-        alert('Form submission feature - Integrate with your preferred backend or email service');
+
+        // Create mailto link with form data
+        const subject = encodeURIComponent(`Message from ${formData.name}`);
+        const body = encodeURIComponent(
+            `Name: ${formData.name}\n` +
+            `Email: ${formData.email}\n\n` +
+            `Message:\n${formData.message}`
+        );
+
+        const mailtoLink = `mailto:hackyabhay@gmail.com?subject=${subject}&body=${body}`;
+
+        // Open default mail client
+        window.location.href = mailtoLink;
+
+        // Clear form
         setFormData({ name: '', email: '', message: '' });
     };
 
