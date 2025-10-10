@@ -92,6 +92,7 @@ export function AboutSection() {
                         <div className="grid md:grid-cols-2 gap-4">
                             {highlights.map((highlight, index) => {
                                 const Icon = highlight.icon;
+
                                 return (
                                     <Card key={index} className="border hover:shadow-lg transition-all duration-300 hover:border-[var(--portfolio-accent)]/50">
                                         <CardContent className="p-4">

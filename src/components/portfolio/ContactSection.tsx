@@ -128,6 +128,7 @@ export function ContactSection() {
                             <CardContent className="space-y-2">
                                 {socialLinks.map((link, index) => {
                                     const Icon = link.icon;
+
                                     return (
                                         <a
                                             key={index}
