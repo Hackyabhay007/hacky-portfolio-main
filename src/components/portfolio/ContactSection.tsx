@@ -5,7 +5,7 @@ import { Input } from '@/registry/new-york-v4/ui/input';
 import { Textarea } from '@/registry/new-york-v4/ui/textarea';
 import { Button } from '@/registry/new-york-v4/ui/button';
 import { Label } from '@/registry/new-york-v4/ui/label';
-import { Mail, Github, Linkedin, Phone, Send } from 'lucide-react';
+import { Mail, Github, Linkedin, Send } from 'lucide-react';
 import { useState } from 'react';
 
 export function ContactSection() {
@@ -47,12 +47,6 @@ export function ContactSection() {
             label: 'LinkedIn',
             value: 'hackyabhay',
             href: 'https://www.linkedin.com/in/hackyabhay/',
-        },
-        {
-            icon: Phone,
-            label: 'Phone',
-            value: '+91 7477066373',
-            href: 'tel:+917477066373',
         },
     ];
 

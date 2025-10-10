@@ -45,6 +45,7 @@ export function AchievementsSection() {
                 <div className="grid md:grid-cols-3 gap-6">
                     {achievements.map((achievement, index) => {
                         const Icon = achievement.icon;
+
                         return (
                             <Card key={index} className="border">
                                 <CardHeader>

@@ -51,6 +51,7 @@ export function SkillsSection() {
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {skillCategories.map((category, index) => {
                         const IconComponent = category.icon;
+
                         return (
                             <Card key={index} className="border">
                                 <CardHeader className="pb-3">
