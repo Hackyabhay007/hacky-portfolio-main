@@ -1,11 +1,19 @@
 "use client"
 
 import { FC, useEffect, useRef, useState } from "react"
-import { motion, useSpring } from "motion/react"
+import { motion, useSpring, AnimatePresence } from "motion/react"
 
 interface Position {
   x: number
   y: number
+}
+
+interface Particle {
+  id: number
+  x: number
+  y: number
+  angle: number
+  velocity: number
 }
 
 export interface SmoothCursorProps {
@@ -90,11 +98,15 @@ export function SmoothCursor({
   },
 }: SmoothCursorProps) {
   const [isMoving, setIsMoving] = useState(false)
+  const [isGlitching, setIsGlitching] = useState(false)
+  const [particles, setParticles] = useState<Particle[]>([])
+  const [trail, setTrail] = useState<Position[]>([])
   const lastMousePos = useRef<Position>({ x: 0, y: 0 })
   const velocity = useRef<Position>({ x: 0, y: 0 })
   const lastUpdateTime = useRef(Date.now())
   const previousAngle = useRef(0)
   const accumulatedRotation = useRef(0)
+  const glitchTimeoutRef = useRef<NodeJS.Timeout | null>(null)
 
   const cursorX = useSpring(0, springConfig)
   const cursorY = useSpring(0, springConfig)
@@ -108,6 +120,45 @@ export function SmoothCursor({
     stiffness: 500,
     damping: 35,
   })
+  const glitchX = useSpring(0, { damping: 5, stiffness: 100 })
+  const glitchY = useSpring(0, { damping: 5, stiffness: 100 })
+
+  // Trail effect
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTrail((prev) => {
+        const newTrail = [
+          { x: cursorX.get(), y: cursorY.get() },
+          ...prev.slice(0, 4),
+        ]
+        return newTrail
+      })
+    }, 30)
+
+    return () => clearInterval(interval)
+  }, [cursorX, cursorY])
+
+  // Boom animation on click
+  useEffect(() => {
+    const handleClick = (e: MouseEvent) => {
+      const newParticles: Particle[] = []
+      for (let i = 0; i < 12; i++) {
+        newParticles.push({
+          id: Date.now() + i,
+          x: e.clientX,
+          y: e.clientY,
+          angle: (i * 360) / 12,
+          velocity: 2 + Math.random() * 2,
+        })
+      }
+      setParticles(newParticles)
+
+      setTimeout(() => setParticles([]), 600)
+    }
+
+    window.addEventListener("click", handleClick)
+    return () => window.removeEventListener("click", handleClick)
+  }, [])
 
   useEffect(() => {
     const updateVelocity = (currentPos: Position) => {
@@ -125,9 +176,44 @@ export function SmoothCursor({
       lastMousePos.current = currentPos
     }
 
+    const checkForInteractiveElement = (e: MouseEvent) => {
+      const target = e.target as HTMLElement
+      const isInteractive =
+        target.tagName === "A" ||
+        target.tagName === "BUTTON" ||
+        target.onclick !== null ||
+        target.closest("a, button, [role='button']") !== null ||
+        window.getComputedStyle(target).cursor === "pointer"
+
+      if (isInteractive && !isGlitching) {
+        setIsGlitching(true)
+
+        // Glitch effect
+        const glitchInterval = setInterval(() => {
+          glitchX.set((Math.random() - 0.5) * 10)
+          glitchY.set((Math.random() - 0.5) * 10)
+        }, 50)
+
+        if (glitchTimeoutRef.current !== null) {
+          clearTimeout(glitchTimeoutRef.current)
+        }
+
+        glitchTimeoutRef.current = setTimeout(() => {
+          clearInterval(glitchInterval)
+          glitchX.set(0)
+          glitchY.set(0)
+        }, 200) as NodeJS.Timeout
+      } else if (!isInteractive && isGlitching) {
+        setIsGlitching(false)
+        glitchX.set(0)
+        glitchY.set(0)
+      }
+    }
+
     const smoothMouseMove = (e: MouseEvent) => {
       const currentPos = { x: e.clientX, y: e.clientY }
       updateVelocity(currentPos)
+      checkForInteractiveElement(e)
 
       const speed = Math.sqrt(
         Math.pow(velocity.current.x, 2) + Math.pow(velocity.current.y, 2)
@@ -177,32 +263,111 @@ export function SmoothCursor({
       window.removeEventListener("mousemove", throttledMouseMove)
       document.body.style.cursor = "auto"
       if (rafId) cancelAnimationFrame(rafId)
+      if (glitchTimeoutRef.current !== null) clearTimeout(glitchTimeoutRef.current)
     }
-  }, [cursorX, cursorY, rotation, scale])
+  }, [cursorX, cursorY, rotation, scale, isGlitching, glitchX, glitchY])
 
   return (
-    <motion.div
-      style={{
-        position: "fixed",
-        left: cursorX,
-        top: cursorY,
-        translateX: "-50%",
-        translateY: "-50%",
-        rotate: rotation,
-        scale: scale,
-        zIndex: 100,
-        pointerEvents: "none",
-        willChange: "transform",
-      }}
-      initial={{ scale: 0 }}
-      animate={{ scale: 1 }}
-      transition={{
-        type: "spring",
-        stiffness: 400,
-        damping: 30,
-      }}
-    >
-      {cursor}
-    </motion.div>
+    <>
+      {/* Trail effect */}
+      {trail.map((pos, index) => (
+        <motion.div
+          key={index}
+          style={{
+            position: "fixed",
+            left: pos.x,
+            top: pos.y,
+            translateX: "-50%",
+            translateY: "-50%",
+            zIndex: 9998,
+            pointerEvents: "none",
+            opacity: 0.3 - index * 0.05,
+          }}
+          initial={{ scale: 0 }}
+          animate={{ scale: 0.6 - index * 0.1 }}
+        >
+          <div className="w-2 h-2 rounded-full bg-[var(--portfolio-accent)]" />
+        </motion.div>
+      ))}
+
+      {/* Main cursor with glitch effect */}
+      <motion.div
+        style={{
+          position: "fixed",
+          left: cursorX,
+          top: cursorY,
+          translateX: "-50%",
+          translateY: "-50%",
+          rotate: rotation,
+          scale: scale,
+          x: glitchX,
+          y: glitchY,
+          zIndex: 9999,
+          pointerEvents: "none",
+          willChange: "transform",
+        }}
+        initial={{ scale: 0 }}
+        animate={{
+          scale: 1,
+          filter: isGlitching
+            ? [
+              "hue-rotate(0deg)",
+              "hue-rotate(90deg)",
+              "hue-rotate(0deg)",
+              "hue-rotate(-90deg)",
+              "hue-rotate(0deg)",
+            ]
+            : "hue-rotate(0deg)",
+        }}
+        transition={{
+          scale: {
+            type: "spring",
+            stiffness: 400,
+            damping: 30,
+          },
+          filter: {
+            duration: 0.3,
+            repeat: isGlitching ? Infinity : 0,
+          },
+        }}
+      >
+        {cursor}
+      </motion.div>
+
+      {/* Boom particles on click */}
+      <AnimatePresence>
+        {particles.map((particle) => (
+          <motion.div
+            key={particle.id}
+            style={{
+              position: "fixed",
+              left: particle.x,
+              top: particle.y,
+              zIndex: 9998,
+              pointerEvents: "none",
+            }}
+            initial={{
+              x: 0,
+              y: 0,
+              scale: 1,
+              opacity: 1,
+            }}
+            animate={{
+              x: Math.cos((particle.angle * Math.PI) / 180) * 100 * particle.velocity,
+              y: Math.sin((particle.angle * Math.PI) / 180) * 100 * particle.velocity,
+              scale: 0,
+              opacity: 0,
+            }}
+            exit={{ opacity: 0 }}
+            transition={{
+              duration: 0.6,
+              ease: "easeOut",
+            }}
+          >
+            <div className="w-3 h-3 rounded-full bg-[var(--portfolio-accent)] shadow-lg shadow-[var(--portfolio-accent)]/50" />
+          </motion.div>
+        ))}
+      </AnimatePresence>
+    </>
   )
 }

@@ -63,6 +63,7 @@ const Dock = React.forwardRef<HTMLDivElement, DockProps>(
             distance: iconDistance,
           })
         }
+
         return child
       })
     }
@@ -115,6 +116,7 @@ const DockIcon = ({
 
   const distanceCalc = useTransform(mouseX ?? defaultMouseX, (val: number) => {
     const bounds = ref.current?.getBoundingClientRect() ?? { x: 0, width: 0 }
+
     return val - bounds.x - bounds.width / 2
   })
 
