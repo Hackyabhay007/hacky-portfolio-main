@@ -32,97 +32,104 @@ export function PortfolioNavbar() {
     ];
 
     return (
-        <nav
-            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-                ? 'bg-background/70 backdrop-blur-xl border-b border-[var(--portfolio-accent)]/20 shadow-lg shadow-[var(--portfolio-accent)]/5'
-                : 'bg-background/50 backdrop-blur-lg border-b border-border/50'
-                }`}
-        >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex items-center justify-between h-16">
-                    {/* Logo/Name with gradient and glow */}
-                    <div className="flex-shrink-0">
-                        <button
-                            onClick={() => scrollToSection('hero')}
-                            className="group relative text-xl font-bold transition-all duration-300 flex items-center gap-2"
-                        >
-                            <Sparkles className="w-5 h-5 portfolio-accent opacity-0 group-hover:opacity-100 transition-opacity" />
-                            <span className="bg-gradient-to-r from-foreground via-[var(--portfolio-accent)] to-foreground bg-clip-text text-transparent group-hover:animate-gradient">
-                                Abhay Gupta
-                            </span>
-                            <div className="absolute -bottom-1 left-0 w-0 h-0.5 portfolio-accent-bg group-hover:w-full transition-all duration-300"></div>
-                        </button>
-                    </div>
+        <div className="fixed top-4 left-4 right-4 z-50 flex justify-center">
+            <nav
+                className={`relative w-full max-w-7xl transition-all duration-500 ${scrolled
+                    ? 'bg-background/60 backdrop-blur-2xl border border-[var(--portfolio-accent)]/30 shadow-2xl shadow-[var(--portfolio-accent)]/20'
+                    : 'bg-background/40 backdrop-blur-xl border border-border/30'
+                    } rounded-full overflow-hidden`}
+            >
+                {/* Liquid shimmer effect overlay */}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[var(--portfolio-accent)]/5 to-transparent animate-shimmer pointer-events-none"></div>
 
-                    {/* Navigation Links with futuristic styling */}
-                    <div className="hidden md:flex items-center space-x-1">
-                        {navItems.map((item) => (
+                {/* Animated border glow */}
+                <div className={`absolute inset-0 rounded-full transition-opacity duration-500 ${scrolled ? 'opacity-100' : 'opacity-0'}`}>
+                    <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[var(--portfolio-accent)]/0 via-[var(--portfolio-accent)]/20 to-[var(--portfolio-accent)]/0 blur-sm"></div>
+                </div>
+
+                <div className="relative px-4 py-2">
+                    <div className="flex items-center justify-between">
+                        {/* Logo/Name with gradient and glow */}
+                        <div className="flex-shrink-0">
                             <button
-                                key={item.id}
-                                onClick={() => scrollToSection(item.id)}
-                                className="group relative px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-all duration-300"
+                                onClick={() => scrollToSection('hero')}
+                                className="group relative text-base font-bold transition-all duration-300 flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-[var(--portfolio-accent)]/10"
                             >
-                                <span className="relative z-10">{item.label}</span>
-                                {/* Hover background effect */}
-                                <div className="absolute inset-0 rounded-lg bg-[var(--portfolio-accent)]/0 group-hover:bg-[var(--portfolio-accent)]/10 transition-all duration-300"></div>
-                                {/* Bottom border on hover */}
-                                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 portfolio-accent-bg group-hover:w-3/4 transition-all duration-300"></div>
-                                {/* Glow effect */}
-                                <div className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 blur-xl bg-[var(--portfolio-accent)]/20 transition-opacity duration-300 -z-10"></div>
+                                <Sparkles className="w-4 h-4 portfolio-accent opacity-0 group-hover:opacity-100 transition-all group-hover:rotate-180 duration-500" />
+                                <span className="bg-gradient-to-r from-foreground via-[var(--portfolio-accent)] to-foreground bg-clip-text text-transparent group-hover:animate-gradient">
+                                    Abhay Gupta
+                                </span>
                             </button>
-                        ))}
-                    </div>
-
-                    {/* Contact Icons & Theme Toggle with glassmorphism */}
-                    <div className="flex items-center gap-2">
-                        <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-background/30 backdrop-blur-sm border border-foreground/10">
-                            <a
-                                href="mailto:hackyabhay@gmail.com"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="p-1.5 hover:text-[var(--portfolio-accent)] transition-all hover:scale-110 hover:rotate-6"
-                                aria-label="Email"
-                            >
-                                <Mail size={18} />
-                            </a>
-                            <a
-                                href="https://github.com/Hackyabhay007"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="p-1.5 hover:text-[var(--portfolio-accent)] transition-all hover:scale-110 hover:rotate-6"
-                                aria-label="GitHub"
-                            >
-                                <Github size={18} />
-                            </a>
-                            <a
-                                href="https://www.linkedin.com/in/hackyabhay/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="p-1.5 hover:text-[var(--portfolio-accent)] transition-all hover:scale-110 hover:rotate-6"
-                                aria-label="LinkedIn"
-                            >
-                                <Linkedin size={18} />
-                            </a>
-                            <a
-                                href="tel:+917477066373"
-                                className="p-1.5 hover:text-[var(--portfolio-accent)] transition-all hover:scale-110 hover:rotate-6"
-                                aria-label="Phone"
-                            >
-                                <Phone size={18} />
-                            </a>
                         </div>
-                        <div className="p-1.5 rounded-full bg-background/30 backdrop-blur-sm border border-foreground/10">
-                            <ModeToggle />
+
+                        {/* Navigation Links with liquid styling */}
+                        <div className="hidden md:flex items-center gap-1">
+                            {navItems.map((item) => (
+                                <button
+                                    key={item.id}
+                                    onClick={() => scrollToSection(item.id)}
+                                    className="group relative px-3.5 py-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-all duration-300 rounded-full overflow-hidden"
+                                >
+                                    <span className="relative z-10">{item.label}</span>
+                                    {/* Liquid background effect */}
+                                    <div className="absolute inset-0 bg-gradient-to-br from-[var(--portfolio-accent)]/0 via-[var(--portfolio-accent)]/5 to-[var(--portfolio-accent)]/10 opacity-0 group-hover:opacity-100 transition-all duration-500 scale-90 group-hover:scale-100"></div>
+                                    {/* Glow effect */}
+                                    <div className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 blur-lg bg-[var(--portfolio-accent)]/30 transition-all duration-500 -z-10 scale-50 group-hover:scale-100"></div>
+                                </button>
+                            ))}
+                        </div>
+
+                        {/* Contact Icons & Theme Toggle with liquid glassmorphism */}
+                        <div className="flex items-center gap-2">
+                            <div className="hidden sm:flex items-center gap-0.5 px-2.5 py-1.5 rounded-full bg-gradient-to-r from-background/40 via-background/60 to-background/40 backdrop-blur-md border border-[var(--portfolio-accent)]/20 shadow-lg shadow-[var(--portfolio-accent)]/5">
+                                <a
+                                    href="mailto:hackyabhay@gmail.com"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="p-1.5 rounded-full hover:text-[var(--portfolio-accent)] hover:bg-[var(--portfolio-accent)]/10 transition-all duration-300 hover:scale-110"
+                                    aria-label="Email"
+                                >
+                                    <Mail size={16} />
+                                </a>
+                                <a
+                                    href="https://github.com/Hackyabhay007"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="p-1.5 rounded-full hover:text-[var(--portfolio-accent)] hover:bg-[var(--portfolio-accent)]/10 transition-all duration-300 hover:scale-110"
+                                    aria-label="GitHub"
+                                >
+                                    <Github size={16} />
+                                </a>
+                                <a
+                                    href="https://www.linkedin.com/in/hackyabhay/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="p-1.5 rounded-full hover:text-[var(--portfolio-accent)] hover:bg-[var(--portfolio-accent)]/10 transition-all duration-300 hover:scale-110"
+                                    aria-label="LinkedIn"
+                                >
+                                    <Linkedin size={16} />
+                                </a>
+                                <a
+                                    href="tel:+917477066373"
+                                    className="p-1.5 rounded-full hover:text-[var(--portfolio-accent)] hover:bg-[var(--portfolio-accent)]/10 transition-all duration-300 hover:scale-110"
+                                    aria-label="Phone"
+                                >
+                                    <Phone size={16} />
+                                </a>
+                            </div>
+                            <div className="p-1.5 rounded-full bg-gradient-to-br from-background/50 to-background/30 backdrop-blur-md border border-[var(--portfolio-accent)]/20 shadow-lg shadow-[var(--portfolio-accent)]/5">
+                                <ModeToggle />
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            {/* Animated gradient line at bottom */}
-            <div className="absolute bottom-0 left-0 right-0 h-px overflow-hidden">
-                <div className="h-full w-full bg-gradient-to-r from-transparent via-[var(--portfolio-accent)] to-transparent opacity-0 hover:opacity-100 transition-opacity duration-500"></div>
-            </div>
-        </nav>
+                {/* Liquid gradient line at bottom */}
+                <div className="absolute bottom-0 left-0 right-0 h-[2px] overflow-hidden rounded-full">
+                    <div className={`h-full w-full bg-gradient-to-r from-transparent via-[var(--portfolio-accent)] to-transparent transition-opacity duration-500 ${scrolled ? 'opacity-50 animate-shimmer' : 'opacity-0'}`}></div>
+                </div>
+            </nav>
+        </div>
     );
 }
 

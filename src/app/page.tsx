@@ -77,7 +77,10 @@ const Page = () => {
             />
 
             <div className="min-h-screen">
-                <SmoothCursor />
+                {/* Hide smooth cursor on mobile and tablet, show only on desktop */}
+                <div className="hidden lg:block">
+                    <SmoothCursor />
+                </div>
                 <ScrollArrowGuide />
                 <PortfolioNavbar />
                 <DockBar />

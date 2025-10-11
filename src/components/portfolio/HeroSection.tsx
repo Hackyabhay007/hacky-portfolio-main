@@ -3,6 +3,7 @@
 import { Button } from '@/registry/new-york-v4/ui/button';
 import { ArrowRight, Download } from 'lucide-react';
 import { LightRays } from '@/components/ui/light-rays';
+import { ShimmerButton } from '@/components/ui/shimmer-button';
 
 export function HeroSection() {
     const scrollToProjects = () => {
@@ -52,22 +53,24 @@ export function HeroSection() {
 
                 {/* CTA Buttons */}
                 <div className="flex flex-col sm:flex-row gap-3 justify-center items-center mb-10">
-                    <Button
+                    <ShimmerButton
                         onClick={scrollToProjects}
-                        size="lg"
-                        className="bg-[var(--portfolio-accent)] hover:bg-[var(--portfolio-accent)]/90 text-white"
+                        background="#9b72f5"
+                        shimmerColor="#ffffff"
+                        className="text-base font-semibold"
                     >
                         View Projects
                         <ArrowRight className="ml-2" size={18} />
-                    </Button>
-                    <Button
+                    </ShimmerButton>
+                    <ShimmerButton
                         onClick={handleDownloadResume}
-                        size="lg"
-                        variant="outline"
+                        background="rgba(155, 114, 245, 0.1)"
+                        shimmerColor="#9b72f5"
+                        className="text-base font-semibold border-[#9b72f5]/30"
                     >
                         Download Resume
                         <Download className="ml-2" size={18} />
-                    </Button>
+                    </ShimmerButton>
                 </div>
 
                 {/* Tech Stack */}
