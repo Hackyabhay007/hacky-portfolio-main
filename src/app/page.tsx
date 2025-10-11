@@ -9,7 +9,7 @@ import { AchievementsSection } from '@/components/portfolio/AchievementsSection'
 import { ContactSection } from '@/components/portfolio/ContactSection';
 import { SmoothCursor } from '@/components/ui/smooth-cursor';
 import { DockBar } from '@/components/portfolio/DockBar';
-import { ScrollArrowGuide } from '@/components/ui/scroll-arrow-guide';
+// import { ScrollArrowGuide } from '@/components/ui/scroll-arrow-guide';
 
 /**
  * The main portfolio page component for Abhay Gupta.
@@ -81,7 +81,7 @@ const Page = () => {
                 <div className="hidden lg:block">
                     <SmoothCursor />
                 </div>
-                <ScrollArrowGuide />
+                {/* <ScrollArrowGuide /> */}
                 <PortfolioNavbar />
                 <DockBar />
                 <main>

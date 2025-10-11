@@ -1,14 +1,17 @@
 'use client';
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/registry/new-york-v4/ui/card';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/registry/new-york-v4/ui/card';
 import { Input } from '@/registry/new-york-v4/ui/input';
 import { Textarea } from '@/registry/new-york-v4/ui/textarea';
 import { Button } from '@/registry/new-york-v4/ui/button';
 import { Label } from '@/registry/new-york-v4/ui/label';
 import { Mail, Github, Linkedin, Send } from 'lucide-react';
 import { useState } from 'react';
+import { useTheme } from 'next-themes';
+import { ShineBorder } from '@/components/ui/shine-border';
 
 export function ContactSection() {
+    const { theme } = useTheme();
     const [formData, setFormData] = useState({
         name: '',
         email: '',
@@ -74,61 +77,70 @@ export function ContactSection() {
                 </p>
 
                 <div className="grid md:grid-cols-2 gap-6">
-                    {/* Contact Form */}
-                    <Card className="border">
+                    {/* Contact Form with ShineBorder */}
+                    <Card className="relative overflow-hidden border">
+                        <ShineBorder
+                            shineColor={theme === "dark" ? "#9b72f5" : "#9b72f5"}
+                            borderWidth={2}
+                            duration={10}
+                        />
                         <CardHeader>
                             <CardTitle className="text-lg">Send a Message</CardTitle>
-                            <CardDescription className="text-xs">Fill out the form below and I'll get back to you soon</CardDescription>
+                            <CardDescription className="text-xs">
+                                Fill out the form below and I'll get back to you soon
+                            </CardDescription>
                         </CardHeader>
                         <CardContent>
-                            <form onSubmit={handleSubmit} className="space-y-4">
-                                <div className="space-y-1.5">
-                                    <Label htmlFor="name" className="text-xs">Name</Label>
-                                    <Input
-                                        id="name"
-                                        name="name"
-                                        placeholder="Your name"
-                                        value={formData.name}
-                                        onChange={handleChange}
-                                        required
-                                        className="h-9 text-sm"
-                                    />
+                            <form onSubmit={handleSubmit}>
+                                <div className="grid gap-4">
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="name">Name</Label>
+                                        <Input
+                                            id="name"
+                                            name="name"
+                                            placeholder="Your name"
+                                            value={formData.name}
+                                            onChange={handleChange}
+                                            required
+                                        />
+                                    </div>
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="email">Email</Label>
+                                        <Input
+                                            id="email"
+                                            name="email"
+                                            type="email"
+                                            placeholder="your.email@example.com"
+                                            value={formData.email}
+                                            onChange={handleChange}
+                                            required
+                                        />
+                                    </div>
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="message">Message</Label>
+                                        <Textarea
+                                            id="message"
+                                            name="message"
+                                            placeholder="Your message here..."
+                                            rows={4}
+                                            value={formData.message}
+                                            onChange={handleChange}
+                                            required
+                                        />
+                                    </div>
                                 </div>
-                                <div className="space-y-1.5">
-                                    <Label htmlFor="email" className="text-xs">Email</Label>
-                                    <Input
-                                        id="email"
-                                        name="email"
-                                        type="email"
-                                        placeholder="your.email@example.com"
-                                        value={formData.email}
-                                        onChange={handleChange}
-                                        required
-                                        className="h-9 text-sm"
-                                    />
-                                </div>
-                                <div className="space-y-1.5">
-                                    <Label htmlFor="message" className="text-xs">Message</Label>
-                                    <Textarea
-                                        id="message"
-                                        name="message"
-                                        placeholder="Your message here..."
-                                        rows={4}
-                                        value={formData.message}
-                                        onChange={handleChange}
-                                        required
-                                        className="text-sm"
-                                    />
-                                </div>
-                                <Button
-                                    type="submit"
-                                    className="w-full h-9 text-sm bg-[var(--portfolio-accent)] hover:bg-[var(--portfolio-accent)]/90 text-white"
-                                >
-                                    <Send size={14} className="mr-1.5" />
-                                    Send Message
-                                </Button>
                             </form>
                         </CardContent>
+                        <CardFooter>
+                            <Button
+                                type="submit"
+                                onClick={handleSubmit}
+                                className="w-full bg-[var(--portfolio-accent)] hover:bg-[var(--portfolio-accent)]/90 text-white"
+                            >
+                                <Send size={16} className="mr-2" />
+                                Send Message
+                            </Button>
+                        </CardFooter>
                     </Card>
 
                     {/* Contact Information */}

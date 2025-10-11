@@ -4,6 +4,7 @@ import { Button } from '@/registry/new-york-v4/ui/button';
 import { ArrowRight, Download } from 'lucide-react';
 import { LightRays } from '@/components/ui/light-rays';
 import { ShimmerButton } from '@/components/ui/shimmer-button';
+import { MorphingText } from '@/components/ui/morphing-text';
 
 export function HeroSection() {
     const scrollToProjects = () => {
@@ -31,10 +32,13 @@ export function HeroSection() {
             </div>
 
             <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
-                {/* Main Heading */}
-                <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold mb-6 tracking-tight">
-                    Abhay Gupta
-                </h1>
+                {/* Main Heading with Morphing Effect */}
+                <div className="mb-6">
+                    <MorphingText
+                        texts={["Abhay Gupta", "Hackyabhay"]}
+                        className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl"
+                    />
+                </div>
 
                 {/* Role & Experience */}
                 <div className="mb-8">
@@ -53,7 +57,7 @@ export function HeroSection() {
 
                 {/* CTA Buttons */}
                 <div className="flex flex-col sm:flex-row gap-3 justify-center items-center mb-10">
-                    <ShimmerButton
+                    {/* <ShimmerButton
                         onClick={scrollToProjects}
                         background="#9b72f5"
                         shimmerColor="#ffffff"
@@ -61,16 +65,12 @@ export function HeroSection() {
                     >
                         View Projects
                         <ArrowRight className="ml-2" size={18} />
-                    </ShimmerButton>
-                    <ShimmerButton
-                        onClick={handleDownloadResume}
-                        background="rgba(155, 114, 245, 0.1)"
-                        shimmerColor="#9b72f5"
-                        className="text-base font-semibold border-[#9b72f5]/30"
-                    >
-                        Download Resume
-                        <Download className="ml-2" size={18} />
-                    </ShimmerButton>
+                    </ShimmerButton> */}
+
+                    <ShimmerButton shimmerColor="#9b72f5" className="text-base font-semibold" onClick={scrollToProjects} >View Projects</ShimmerButton>
+
+                    <ShimmerButton onClick={handleDownloadResume} className="text-base font-semibold" shimmerColor="#9b72f5" >Download Resume</ShimmerButton>
+
                 </div>
 
                 {/* Tech Stack */}
