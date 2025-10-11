@@ -40,6 +40,7 @@ export function AboutSection() {
                 <div className="flex flex-wrap justify-center gap-4 max-w-2xl mx-auto">
                     {highlights.map((highlight, index) => {
                         const Icon = highlight.icon;
+
                         return (
                             <div
                                 key={index}

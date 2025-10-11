@@ -88,6 +88,7 @@ export function IconCloud({ icons, images }: IconCloudProps) {
           }
         }
       }
+
       return offscreen
     })
 
@@ -177,6 +178,7 @@ export function IconCloud({ icons, images }: IconCloudProps) {
           startTime: performance.now(),
           duration,
         })
+
         return
       }
     })

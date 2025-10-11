@@ -83,6 +83,7 @@ const useMorphingText = (texts: string[]) => {
     }
 
     animate()
+
     return () => {
       cancelAnimationFrame(animationFrameId)
     }
@@ -98,6 +99,7 @@ interface MorphingTextProps {
 
 const Texts: React.FC<Pick<MorphingTextProps, "texts">> = ({ texts }) => {
   const { text1Ref, text2Ref } = useMorphingText(texts)
+
   return (
     <>
       <span

@@ -131,6 +131,7 @@ export function SmoothCursor({
           { x: cursorX.get(), y: cursorY.get() },
           ...prev.slice(0, 4),
         ]
+
         return newTrail
       })
     }, 30)
@@ -157,6 +158,7 @@ export function SmoothCursor({
     }
 
     window.addEventListener("click", handleClick)
+
     return () => window.removeEventListener("click", handleClick)
   }, [])
 

@@ -50,6 +50,7 @@ export const AnimatedList = React.memo(
 
     const itemsToShow = useMemo(() => {
       const result = childrenArray.slice(0, index + 1).reverse()
+
       return result
     }, [index, childrenArray])
 
