@@ -5,6 +5,37 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/registry/new-york-v4
 import { Code, Database, Cloud, Brain, Layers, Wrench } from 'lucide-react';
 
 export function SkillsSection() {
+    // Icon mapping for each technology
+    const techIcons: Record<string, string> = {
+        'JavaScript': 'devicon-javascript-plain colored',
+        'React': 'devicon-react-original colored',
+        'Next.js': 'devicon-nextjs-plain',
+        'TypeScript': 'devicon-typescript-plain colored',
+        'HTML': 'devicon-html5-plain colored',
+        'CSS': 'devicon-css3-plain colored',
+        'Tailwind CSS': 'devicon-tailwindcss-plain colored',
+        'Redux': 'devicon-redux-original colored',
+        'Node.js': 'devicon-nodejs-plain colored',
+        'Express': 'devicon-express-original',
+        'Python': 'devicon-python-plain colored',
+        'GraphQL': 'devicon-graphql-plain colored',
+        'PostgreSQL': 'devicon-postgresql-plain colored',
+        'MongoDB': 'devicon-mongodb-plain colored',
+        'Redis': 'devicon-redis-plain colored',
+        'Prisma': 'devicon-prisma-original colored',
+        'SQL': 'devicon-azuresqldatabase-plain colored',
+        'AWS': 'devicon-amazonwebservices-plain-wordmark colored',
+        'GCP': 'devicon-googlecloud-plain colored',
+        'Docker': 'devicon-docker-plain colored',
+        'GitHub Actions': 'devicon-github-original',
+        'Git': 'devicon-git-plain colored',
+        'Webpack': 'devicon-webpack-plain colored',
+        'Vite': 'devicon-vitejs-plain colored',
+        'Jest': 'devicon-jest-plain colored',
+        'Figma': 'devicon-figma-plain colored',
+        'PyTorch': 'devicon-pytorch-original colored',
+    };
+
     const skillCategories = [
         {
             title: 'Frontend',
@@ -68,8 +99,11 @@ export function SkillsSection() {
                                             <Badge
                                                 key={idx}
                                                 variant="secondary"
-                                                className="text-xs"
+                                                className="text-xs flex items-center gap-1.5"
                                             >
+                                                {techIcons[skill] && (
+                                                    <i className={`${techIcons[skill]} text-sm`}></i>
+                                                )}
                                                 {skill}
                                             </Badge>
                                         ))}

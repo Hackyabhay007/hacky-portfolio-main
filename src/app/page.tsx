@@ -8,6 +8,7 @@ import { SkillsSection } from '@/components/portfolio/SkillsSection';
 import { AchievementsSection } from '@/components/portfolio/AchievementsSection';
 import { ContactSection } from '@/components/portfolio/ContactSection';
 import { SmoothCursor } from '@/components/ui/smooth-cursor';
+import { DockBar } from '@/components/portfolio/DockBar';
 
 /**
  * The main portfolio page component for Abhay Gupta.
@@ -73,10 +74,11 @@ const Page = () => {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
             />
-            
+
             <div className="min-h-screen">
                 <SmoothCursor />
                 <PortfolioNavbar />
+                <DockBar />
                 <main>
                     <HeroSection />
                     <AboutSection />
