@@ -2,6 +2,7 @@
 
 import { Button } from '@/registry/new-york-v4/ui/button';
 import { ArrowRight, Download } from 'lucide-react';
+import { LightRays } from '@/components/ui/light-rays';
 
 export function HeroSection() {
     const scrollToProjects = () => {
@@ -17,8 +18,16 @@ export function HeroSection() {
 
     return (
         <section id="hero" className="min-h-screen flex items-center justify-center pt-16 relative overflow-hidden">
-            {/* Subtle background gradient */}
-            <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-[var(--portfolio-accent)]/5 pointer-events-none" />
+            {/* Background with Light Rays */}
+            <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-[var(--portfolio-accent)]/5 pointer-events-none">
+                <LightRays
+                    count={10}
+                    color="rgba(155, 114, 245, 0.25)"
+                    blur={40}
+                    speed={12}
+                    length="80vh"
+                />
+            </div>
 
             <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
                 {/* Main Heading */}
