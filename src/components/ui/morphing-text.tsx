@@ -1,13 +1,13 @@
 "use client"
 
-import { useCallback, useEffect, useRef } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 
 import { cn } from "@/lib/utils"
 
 const morphTime = 1.5
 const cooldownTime = 0.5
 
-const useMorphingText = (texts: string[]) => {
+const useMorphingText = (texts: string[], isVisible: boolean) => {
   const textIndexRef = useRef(0)
   const morphRef = useRef(0)
   const cooldownRef = useRef(0)
@@ -67,6 +67,8 @@ const useMorphingText = (texts: string[]) => {
   }, [])
 
   useEffect(() => {
+    if (!isVisible) return
+
     let animationFrameId: number
 
     const animate = () => {
@@ -87,7 +89,7 @@ const useMorphingText = (texts: string[]) => {
     return () => {
       cancelAnimationFrame(animationFrameId)
     }
-  }, [doMorph, doCooldown])
+  }, [doMorph, doCooldown, isVisible])
 
   return { text1Ref, text2Ref }
 }
@@ -98,10 +100,34 @@ interface MorphingTextProps {
 }
 
 const Texts: React.FC<Pick<MorphingTextProps, "texts">> = ({ texts }) => {
-  const { text1Ref, text2Ref } = useMorphingText(texts)
+  const [isVisible, setIsVisible] = useState(false)
+  const containerRef = useRef<HTMLDivElement>(null)
+  const { text1Ref, text2Ref } = useMorphingText(texts, isVisible)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting)
+      },
+      {
+        threshold: 0.1, // Trigger when 10% of the element is visible
+        rootMargin: '50px' // Start animation slightly before it's fully visible
+      }
+    )
+
+    if (containerRef.current) {
+      observer.observe(containerRef.current)
+    }
+
+    return () => {
+      if (containerRef.current) {
+        observer.unobserve(containerRef.current)
+      }
+    }
+  }, [])
 
   return (
-    <>
+    <div ref={containerRef}>
       <span
         className="absolute inset-x-0 top-0 m-auto inline-block w-full"
         ref={text1Ref}
@@ -110,7 +136,7 @@ const Texts: React.FC<Pick<MorphingTextProps, "texts">> = ({ texts }) => {
         className="absolute inset-x-0 top-0 m-auto inline-block w-full"
         ref={text2Ref}
       />
-    </>
+    </div>
   )
 }
 

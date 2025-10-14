@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState, type CSSProperties } from "react"
+import { useEffect, useState, useRef, type CSSProperties } from "react"
 import { motion } from "motion/react"
 
 import { cn } from "@/lib/utils"
@@ -58,7 +58,8 @@ const Ray = ({
   delay,
   duration,
   intensity,
-}: LightRay) => {
+  isVisible,
+}: LightRay & { isVisible: boolean }) => {
   return (
     <motion.div
       className="pointer-events-none absolute -top-[12%] left-[var(--ray-left)] h-[var(--light-rays-length)] w-[var(--ray-width)] origin-top -translate-x-1/2 rounded-full bg-gradient-to-b from-[color-mix(in_srgb,var(--light-rays-color)_70%,transparent)] to-transparent opacity-0 mix-blend-screen blur-[var(--light-rays-blur)]"
@@ -69,13 +70,16 @@ const Ray = ({
         } as CSSProperties
       }
       initial={{ rotate: rotate }}
-      animate={{
+      animate={isVisible ? {
         opacity: [0, intensity, 0],
         rotate: [rotate - swing, rotate + swing, rotate - swing],
+      } : {
+        opacity: 0,
+        rotate: rotate,
       }}
       transition={{
         duration: duration,
-        repeat: Infinity,
+        repeat: isVisible ? Infinity : 0,
         ease: "easeInOut",
         delay: delay,
         repeatDelay: duration * 0.1,
@@ -96,15 +100,42 @@ export function LightRays({
   ...props
 }: LightRaysProps) {
   const [rays, setRays] = useState<LightRay[]>([])
+  const [isVisible, setIsVisible] = useState(false)
+  const containerRef = useRef<HTMLDivElement>(null)
   const cycleDuration = Math.max(speed, 0.1)
 
   useEffect(() => {
-    setRays(createRays(count, cycleDuration))
+    // Reduce count on mobile devices for better performance
+    const isMobile = window.innerWidth <= 768 || 'ontouchstart' in window
+    const optimizedCount = isMobile ? Math.min(count, 3) : count
+    setRays(createRays(optimizedCount, cycleDuration))
   }, [count, cycleDuration])
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting)
+      },
+      {
+        threshold: 0.1, // Trigger when 10% of the element is visible
+        rootMargin: '100px' // Start animation slightly before it's fully visible
+      }
+    )
+
+    if (containerRef.current) {
+      observer.observe(containerRef.current)
+    }
+
+    return () => {
+      if (containerRef.current) {
+        observer.unobserve(containerRef.current)
+      }
+    }
+  }, [])
 
   return (
     <div
-      ref={ref}
+      ref={containerRef}
       className={cn(
         "pointer-events-none absolute inset-0 isolate overflow-hidden rounded-[inherit]",
         className
@@ -141,7 +172,7 @@ export function LightRays({
           }
         />
         {rays.map((ray) => (
-          <Ray key={ray.id} {...ray} />
+          <Ray key={ray.id} {...ray} isVisible={isVisible} />
         ))}
       </div>
     </div>

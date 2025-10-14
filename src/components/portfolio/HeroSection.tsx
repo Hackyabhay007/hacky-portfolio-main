@@ -5,8 +5,11 @@ import { ArrowRight, Download } from 'lucide-react';
 import { LightRays } from '@/components/ui/light-rays';
 import { ShimmerButton } from '@/components/ui/shimmer-button';
 import { MorphingText } from '@/components/ui/morphing-text';
+import { useMobile } from '@/hooks/use-mobile';
 
 export function HeroSection() {
+    const isMobile = useMobile();
+
     const scrollToProjects = () => {
         const element = document.getElementById('projects');
         if (element) {
@@ -22,22 +25,30 @@ export function HeroSection() {
         <section id="hero" className="min-h-screen flex items-center justify-center pt-16 relative overflow-hidden">
             {/* Background with Light Rays */}
             <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-[var(--portfolio-accent)]/5 pointer-events-none">
-                <LightRays
-                    count={10}
-                    color="rgba(155, 114, 245, 0.25)"
-                    blur={40}
-                    speed={12}
-                    length="80vh"
-                />
+                {!isMobile && (
+                    <LightRays
+                        count={isMobile ? 3 : 10}
+                        color="rgba(155, 114, 245, 0.25)"
+                        blur={isMobile ? 20 : 40}
+                        speed={isMobile ? 20 : 12}
+                        length="80vh"
+                    />
+                )}
             </div>
 
             <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
                 {/* Main Heading with Morphing Effect */}
                 <div className="mb-6">
-                    <MorphingText
-                        texts={["Abhay Gupta", "Hackyabhay"]}
-                        className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl"
-                    />
+                    {isMobile ? (
+                        <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold">
+                            Abhay Gupta
+                        </h1>
+                    ) : (
+                        <MorphingText
+                            texts={["Abhay Gupta", "Hackyabhay"]}
+                            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl"
+                        />
+                    )}
                 </div>
 
                 {/* Role & Experience */}
@@ -57,20 +68,36 @@ export function HeroSection() {
 
                 {/* CTA Buttons */}
                 <div className="flex flex-col sm:flex-row gap-3 justify-center items-center mb-10">
-                    {/* <ShimmerButton
-                        onClick={scrollToProjects}
-                        background="#9b72f5"
-                        shimmerColor="#ffffff"
-                        className="text-base font-semibold"
-                    >
-                        View Projects
-                        <ArrowRight className="ml-2" size={18} />
-                    </ShimmerButton> */}
-
-                    <ShimmerButton shimmerColor="#9b72f5" className="text-base font-semibold" onClick={scrollToProjects} >View Projects</ShimmerButton>
-
-                    <ShimmerButton onClick={handleDownloadResume} className="text-base font-semibold" shimmerColor="#9b72f5" >Download Resume</ShimmerButton>
-
+                    {isMobile ? (
+                        <>
+                            <Button
+                                onClick={scrollToProjects}
+                                className="text-base font-semibold bg-[#9b72f5] hover:bg-[#8b62e5] text-white"
+                            >
+                                View Projects
+                                <ArrowRight className="ml-2" size={18} />
+                            </Button>
+                            <Button
+                                onClick={handleDownloadResume}
+                                variant="outline"
+                                className="text-base font-semibold border-[#9b72f5] text-[#9b72f5] hover:bg-[#9b72f5] hover:text-white"
+                            >
+                                Download Resume
+                                <Download className="ml-2" size={18} />
+                            </Button>
+                        </>
+                    ) : (
+                        <>
+                            <ShimmerButton shimmerColor="#9b72f5" className="text-base font-semibold" onClick={scrollToProjects}>
+                                View Projects
+                                <ArrowRight className="ml-2" size={18} />
+                            </ShimmerButton>
+                            <ShimmerButton onClick={handleDownloadResume} className="text-base font-semibold" shimmerColor="#9b72f5">
+                                Download Resume
+                                <Download className="ml-2" size={18} />
+                            </ShimmerButton>
+                        </>
+                    )}
                 </div>
 
                 {/* Tech Stack */}
