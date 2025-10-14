@@ -45,7 +45,7 @@ export function SkillsSection() {
         {
             title: 'Backend',
             icon: Layers,
-            skills: ['Node.js', 'Express', 'Python', 'RESTful APIs', 'GraphQL', 'Microservices'],
+            skills: ['Node.js', 'Express', 'Nest.js', 'Python', 'RESTful APIs', 'GraphQL', 'Microservices'],
         },
         {
             title: 'AI & LLMs',
