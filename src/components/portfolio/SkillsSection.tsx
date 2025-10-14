@@ -1,11 +1,11 @@
 'use client';
 
 import { Badge } from '@/registry/new-york-v4/ui/badge';
-import { Card, CardContent, CardHeader, CardTitle } from '@/registry/new-york-v4/ui/card';
+import { TextAnimate } from '@/components/ui/text-animate';
 import { Code, Database, Cloud, Brain, Layers, Wrench } from 'lucide-react';
+import { motion } from 'motion/react';
 
 export function SkillsSection() {
-    // Icon mapping for each technology
     const techIcons: Record<string, string> = {
         'JavaScript': 'devicon-javascript-plain colored',
         'React': 'devicon-react-original colored',
@@ -72,44 +72,55 @@ export function SkillsSection() {
     return (
         <section id="skills" className="section-container">
             <div className="max-w-6xl mx-auto">
-                <h2 className="text-3xl md:text-4xl font-bold text-center mb-3">
-                    Technical <span className="portfolio-accent">Skills</span>
-                </h2>
-                <p className="text-center text-sm text-muted-foreground mb-12 max-w-2xl mx-auto">
-                    A comprehensive toolkit spanning frontend, backend, AI/ML, cloud infrastructure, and modern development practices
+                <TextAnimate
+                    animation="fadeIn"
+                    by="word"
+                    className="text-3xl md:text-4xl font-bold text-center mb-2"
+                >
+                    Technical Skills
+                </TextAnimate>
+                <p className="text-center text-sm text-muted-foreground mb-10">
+                    A comprehensive toolkit for modern development
                 </p>
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="space-y-4">
                     {skillCategories.map((category, index) => {
                         const IconComponent = category.icon;
 
                         return (
-                            <Card key={index} className="border">
-                                <CardHeader className="pb-3">
-                                    <div className="flex items-center gap-2.5">
-                                        <div className="w-8 h-8 rounded-lg bg-[var(--portfolio-accent)]/10 flex items-center justify-center">
-                                            <IconComponent className="portfolio-accent" size={16} />
+                            <motion.div
+                                key={index}
+                                initial={{ opacity: 0, x: -20 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.3, delay: index * 0.05 }}
+                            >
+                                <div className="flex items-start gap-4 p-4 rounded-lg border border-border/50 bg-card/50 hover:border-[var(--portfolio-accent)]/30 transition-colors">
+                                    {/* Icon */}
+                                    <div className="w-9 h-9 rounded-lg bg-[var(--portfolio-accent)]/10 flex items-center justify-center flex-shrink-0">
+                                        <IconComponent className="portfolio-accent" size={16} />
+                                    </div>
+
+                                    {/* Content */}
+                                    <div className="flex-1 min-w-0">
+                                        <h3 className="text-sm font-semibold mb-3">{category.title}</h3>
+                                        <div className="flex flex-wrap gap-2">
+                                            {category.skills.map((skill, idx) => (
+                                                <Badge
+                                                    key={idx}
+                                                    variant="secondary"
+                                                    className="text-xs font-normal flex items-center gap-1.5 px-2.5 py-1"
+                                                >
+                                                    {techIcons[skill] && (
+                                                        <i className={`${techIcons[skill]} text-sm`}></i>
+                                                    )}
+                                                    {skill}
+                                                </Badge>
+                                            ))}
                                         </div>
-                                        <CardTitle className="text-base">{category.title}</CardTitle>
                                     </div>
-                                </CardHeader>
-                                <CardContent>
-                                    <div className="flex flex-wrap gap-1.5">
-                                        {category.skills.map((skill, idx) => (
-                                            <Badge
-                                                key={idx}
-                                                variant="secondary"
-                                                className="text-xs flex items-center gap-1.5"
-                                            >
-                                                {techIcons[skill] && (
-                                                    <i className={`${techIcons[skill]} text-sm`}></i>
-                                                )}
-                                                {skill}
-                                            </Badge>
-                                        ))}
-                                    </div>
-                                </CardContent>
-                            </Card>
+                                </div>
+                            </motion.div>
                         );
                     })}
                 </div>
